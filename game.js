@@ -51,28 +51,41 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     box(w-.12,.12,d-.12,topMat,x,y+.03,z);
   }
   function addClicker(x,z,ground){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.31,.39,3,6),creatureMat);body.position.y=.53;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.27,8,7),creatureHeadMat);head.position.y=.94;g.add(head);for(const ex of [-.1,.1]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.042,6,5),eyeMat);eye.position.set(ex,1,-.23);g.add(eye)}const mouth=new THREE.Mesh(new THREE.BoxGeometry(.2,.04,.03),mouthMat);mouth.position.set(0,.79,-.26);g.add(mouth);g.position.set(x,ground,z);worldRoot.add(g);clickers.push({group:g,hp:50,homeX:x,homeZ:z,ground,alive:true,phase:Math.random()*6});}
-  // One larger cave creature. The low-poly GLB is optional until models/boo-optimized.glb is uploaded.
+  // Repeated cave monster. Keep source materials/textures and animate the whole model procedurally.
   function addMonster(x,z,ground){
     addClicker(x,z,ground);
     const enemy=clickers[clickers.length-1];
+    enemy.isMonster=true;
+    enemy.visual=null;
     new GLTFLoader().load('./boo-optimized-0.18.glb',gltf=>{
       if(!enemy.alive)return;
       const model=gltf.scene;
       const bounds=new THREE.Box3().setFromObject(model);
       const size=bounds.getSize(new THREE.Vector3());
-      model.scale.setScalar(1.85/(size.y||1));
+      model.scale.setScalar(2.15/(size.y||1));
       const fitted=new THREE.Box3().setFromObject(model);
       const center=fitted.getCenter(new THREE.Vector3());
       model.position.set(-center.x,-fitted.min.y,-center.z);
       model.traverse(o=>{
         if(o.isMesh){
-          o.material=new THREE.MeshStandardMaterial({color:0x536557,roughness:.98});
+          const mats=Array.isArray(o.material)?o.material:[o.material];
+          o.material=mats.map(m=>{
+            const copy=m.clone();
+            copy.roughness=Math.max(copy.roughness??.8,.78);
+            if(copy.color)copy.color.multiply(new THREE.Color(0xc5d8c8));
+            if(copy.emissive)copy.emissive.setHex(0x07150e);
+            return copy;
+          });
+          if(!Array.isArray(o.material))o.material=o.material[0];
           o.castShadow=false;o.receiveShadow=false;
         }
       });
+      const visual=new THREE.Group();
+      visual.add(model);
       enemy.group.clear();
-      enemy.group.add(model);
-    },undefined,()=>{});
+      enemy.group.add(visual);
+      enemy.visual=visual;
+    },undefined,error=>console.error('Monster model failed to load:',error));
   }
   function addLight(x,y,z){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.14,0),crystalMat);m.position.set(x,y,z);worldRoot.add(m);collectibles.push({mesh:m,baseY:y,phase:Math.random()*6,taken:false});}
   function addPortal(z,y,color){const g=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.11,6,20),new THREE.MeshBasicMaterial({color}));ring.position.y=1.55;g.add(ring);const core=new THREE.Mesh(new THREE.CircleGeometry(.94,20),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.16,side:THREE.DoubleSide}));core.position.set(0,1.55,0);g.add(core);g.position.set(0,y,z);worldRoot.add(g);portals.push(g);}
@@ -116,7 +129,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       const y=-zone*.65-Math.floor((i%12)/4)*.12;
       addPlatform(x,z,5.2,5.15,y);
       if(i%2===0)addLight(x+(i%4===0?1:-1),y+1.2,z);
-      if(i===0)addMonster(x+1.05,z-.35,y+.28);
+      if(i%6===0)addMonster(x+1.05,z-.35,y+.28);
       else if(i%5===3)addClicker(x+1.05,z-.35,y+.28);
       if(i%7===5){const spike=new THREE.Mesh(new THREE.ConeGeometry(.35,.68,4),spikeMat);spike.position.set(x-1,y+.34,z+.6);worldRoot.add(spike);hazards.push(spike)}
       if(i===11||i===23||i===35)addPortal(z-1,y,zone===0?0x8fffc1:zone===1?0x9fc8ff:0xffb17d);
@@ -146,6 +159,18 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     camera.position.set(player.x,player.y,player.z);camera.rotation.set(pitch,yaw,0,'YXZ');playerLight.position.copy(camera.position);playerLight.position.y-=.1;
     if(hurtCooldown>0)hurtCooldown-=step;if(shootCooldown>0)shootCooldown-=step;
     const now=performance.now()*.001;
+    for(const c of clickers){
+      if(c.isMonster&&c.visual){
+        const moving=Math.hypot(player.x-c.group.position.x,player.z-c.group.position.z)<9;
+        const rate=moving?7.2:2.1;
+        const phase=now*rate+c.phase;
+        c.visual.position.y=Math.abs(Math.sin(phase))*(moving?.13:.045);
+        c.visual.rotation.z=Math.sin(phase*.5)*(moving?.075:.025);
+        c.visual.rotation.x=Math.sin(phase*.7)*(moving?.045:.018);
+        const breathe=1+Math.sin(now*2.4+c.phase)*.018;
+        c.visual.scale.set(breathe,1+Math.sin(now*2.4+c.phase+1)*.025,breathe);
+      }
+    }
     for(const c of collectibles){if(c.taken)continue;c.mesh.position.y=c.baseY+Math.sin(now*2+c.phase)*.12;c.mesh.rotation.y=now*.7;if(c.mesh.position.distanceTo(camera.position)<1.25){c.taken=true;c.mesh.visible=false;shards++;updateHud();sound(680+shards*20,.1,'sine',.03)}}
     for(const c of clickers){if(!c.alive)continue;const dx=player.x-c.group.position.x,dz=player.z-c.group.position.z,dist=Math.hypot(dx,dz);if(dist<10){c.group.position.x+=THREE.MathUtils.clamp(dx*.85*step,-1.15*step,1.15*step);c.group.position.z+=THREE.MathUtils.clamp(dz*.85*step,-1.15*step,1.15*step);c.group.position.x=THREE.MathUtils.clamp(c.group.position.x,c.homeX-1.45,c.homeX+1.45);c.group.position.z=THREE.MathUtils.clamp(c.group.position.z,c.homeZ-1.25,c.homeZ+1.25);c.group.rotation.y=Math.atan2(dx,dz);c.phase+=step*4}if(dist<.95)hurt()}
     for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.mesh.position.addScaledVector(b.dir,step);b.life-=step;let hit=false;for(const c of clickers){if(!c.alive)continue;tmpVec.set(c.group.position.x,c.group.position.y+.8,c.group.position.z);if(b.mesh.position.distanceTo(tmpVec)<.68){c.hp-=20;sound(150,.08,'sawtooth',.025);if(c.hp<=0){c.alive=false;c.group.visible=false;sound(125,.16,'triangle',.025)}hit=true;break}}if(hit||b.life<=0){scene.remove(b.mesh);bullets.splice(i,1)}}
