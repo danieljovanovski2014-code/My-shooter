@@ -116,7 +116,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       const y=-zone*.65-Math.floor((i%12)/4)*.12;
       addPlatform(x,z,5.2,5.15,y);
       if(i%2===0)addLight(x+(i%4===0?1:-1),y+1.2,z);
-      if(i===29)addMonster(x+1.05,z-.35,y+.28);\n      else if(i%5===3)addClicker(x+1.05,z-.35,y+.28);
+      if(i===29)addMonster(x+1.05,z-.35,y+.28);
+      else if(i%5===3)addClicker(x+1.05,z-.35,y+.28);
       if(i%7===5){const spike=new THREE.Mesh(new THREE.ConeGeometry(.35,.68,4),spikeMat);spike.position.set(x-1,y+.34,z+.6);worldRoot.add(spike);hazards.push(spike)}
       if(i===11||i===23||i===35)addPortal(z-1,y,zone===0?0x8fffc1:zone===1?0x9fc8ff:0xffb17d);
     }
