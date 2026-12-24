@@ -55,7 +55,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   function addMonster(x,z,ground){
     addClicker(x,z,ground);
     const enemy=clickers[clickers.length-1];
-    new GLTFLoader().load('./models/boo-optimized.glb',gltf=>{
+    new GLTFLoader().load('./boo-optimized.glb',gltf=>{
       if(!enemy.alive)return;
       const model=gltf.scene;
       const bounds=new THREE.Box3().setFromObject(model);
