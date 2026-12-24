@@ -165,9 +165,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
         const moving=Math.hypot(player.x-c.group.position.x,player.z-c.group.position.z)<9;
         const rate=moving?7.2:2.1;
         const phase=now*rate+c.phase;
-        c.visual.position.y=Math.abs(Math.sin(phase))*(moving?.13:.045);
-        c.visual.rotation.z=Math.sin(phase*.5)*(moving?.075:.025);
-        c.visual.rotation.x=Math.sin(phase*.7)*(moving?.045:.018);
+        c.visual.position.y=Math.abs(Math.sin(phase))*(moving ? 0.13 : 0.045);
+        c.visual.rotation.z=Math.sin(phase*.5)*(moving ? 0.075 : 0.025);
+        c.visual.rotation.x=Math.sin(phase*.7)*(moving ? 0.045 : 0.018);
         const breathe=1+Math.sin(now*2.4+c.phase)*.018;
         c.visual.scale.set(breathe,1+Math.sin(now*2.4+c.phase+1)*.025,breathe);
       }
