@@ -2,7 +2,7 @@
 
 [![▶ PLAY NOW](https://img.shields.io/badge/▶%20PLAY%20NOW-Play%20the%20game-7c3aed?style=for-the-badge)](https://danieljovanovski2014-code.github.io/My-shooter/)
 
-A small atmospheric 2D platform game that runs directly in the browser.
+A first-person 3D cave adventure built with Three.js. Explore three themed levels, collect glowing crystals, and avoid the Clickers. The renderer is tuned for lower-end hardware with capped resolution, instanced scenery, and no real-time shadow maps.
 
 ## Play locally
 Open `index.html` in a modern browser. No Python, package manager, or build step is required.
