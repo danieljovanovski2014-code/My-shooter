@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--ink:#e9f0ed;--muted:#81918d;--mint:#a7e8ce;--bg:#080d16}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0%,#172432 0%,#080d16 58%);color:var(--ink);font-family:'Space Grotesk',sans-serif}
+body{display:grid;place-items:center;padding:22px}
+.shell{width:min(1120px,100%)}
+.topbar,.bottom-bar{display:flex;align-items:center;justify-content:space-between}
+.topbar{height:54px;margin-bottom:14px}
+.brand{font-size:16px;font-weight:700;letter-spacing:.24em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand-mark{display:grid;place-items:center;width:28px;height:28px;border:1px solid #48665e;border-radius:50%;color:var(--mint);font-size:19px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.chapter,.hud-label,.bottom-bar,.controls-hint,.title-kicker{font-family:'DM Mono',monospace;letter-spacing:.12em}
+.chapter{font-size:10px;color:#8d9b9a;margin-right:12px}
+.chapter i,.title-kicker span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);vertical-align:middle;margin:0 8px}
+.icon-btn{height:32px;min-width:34px;padding:0 10px;border:1px solid #2b3a43;background:#111b25;color:#a9bbb7;border-radius:7px;cursor:pointer;font:12px 'DM Mono',monospace}
+.icon-btn:hover{border-color:#83bba8;color:var(--mint)}
+.game-wrap{position:relative;overflow:hidden;border:1px solid #30404a;border-radius:13px;background:#080e16;box-shadow:0 24px 90px #0009,0 0 60px #a7e8ce0b}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}
+.vignette{pointer-events:none;position:absolute;inset:0;box-shadow:inset 0 0 130px 24px #02060bd9,inset 0 -30px 80px #0008}
+.hud{position:absolute;top:22px;left:25px;right:25px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.hud-left{display:flex;flex-direction:column;gap:3px}
+.hud-label{font-size:9px;color:#83958f}
+.hud strong{font:500 19px 'DM Mono',monospace;color:#e1eee8;letter-spacing:.05em}
+.shards{display:flex;align-items:center;gap:8px;background:#0a121bc9;border:1px solid #52675d66;border-radius:30px;padding:7px 12px}
+.shards strong{font-size:14px}.shard-icon{color:#c7f4d9;text-shadow:0 0 14px #b7ffd5;font-size:16px}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#07101a55,#07101ad9);backdrop-filter:blur(3px);padding:20px}
+.overlay.hidden{display:none}
+.title-kicker{font-size:9px;color:#9bafa8;letter-spacing:.22em;margin-bottom:15px}
+.title-kicker span{width:4px;height:4px;margin:0 10px}
+h1{font-size:clamp(58px,10vw,112px);line-height:.9;letter-spacing:.16em;margin:0 0 18px;font-weight:600;text-shadow:0 8px 45px #000}
+h1 span{color:var(--mint)}
+h2{font-size:clamp(38px,7vw,68px);letter-spacing:.14em;margin:0 0 12px}
+.subtitle{font-size:14px;color:#a1b0ac;margin:0 0 28px;letter-spacing:.025em}
+.primary-btn{border:1px solid #b3f0d5;background:linear-gradient(135deg,#b8f1d8,#82c7aa);color:#10241e;padding:13px 25px;border-radius:5px;font:600 11px 'DM Mono',monospace;letter-spacing:.16em;cursor:pointer;box-shadow:0 0 28px #9be7c32b;transition:transform .18s,box-shadow .18s}
+.primary-btn span{font-size:16px;margin-left:15px}
+.primary-btn:hover{transform:translateY(-2px);box-shadow:0 8px 34px #9be7c355}
+.controls-hint{font-size:9px;color:#7f928c;margin-top:23px}
+.controls-hint b{color:#d4e6de;font-weight:400;border:1px solid #52645d;padding:3px 5px;border-radius:3px}
+.bottom-bar{padding:15px 3px 0;font-size:9px;color:#788a85}
+.bottom-bar span{display:flex;gap:9px}.bottom-bar i{font-style:normal;color:#d0ddd7}
+.bottom-bar .footer-note{color:#52635e;letter-spacing:.17em}
+.touch-controls{display:none;justify-content:space-between;padding-top:14px}
+.touch-controls button{width:64px;height:52px;border:1px solid #455c54;background:#14221f;color:var(--mint);border-radius:9px;font-size:23px;touch-action:none}
+@media(max-width:650px){body{padding:10px}.topbar{height:42px}.chapter{display:none}.bottom-bar{font-size:8px}.footer-note{display:none!important}.touch-controls{display:flex}.hud{top:12px;left:12px;right:12px}.hud strong{font-size:15px}.subtitle{font-size:12px}.title-kicker{font-size:7px}}
