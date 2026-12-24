@@ -27,12 +27,32 @@
         <div class="shards"><span class="shard-icon">✦</span><strong id="shards">0</strong><span class="hud-label">LIGHT</span></div>
       </div>
       <div id="crosshair" class="crosshair"><i></i><i></i><i></i><i></i></div>
-      <div id="overlay" class="overlay">
-        <div class="title-kicker"><span></span> A FIRST-PERSON CAVE ADVENTURE <span></span></div>
-        <h1>BELOW<span>.</span></h1>
-        <p class="subtitle">The deeper you go, the less the world remembers you.</p>
-        <button id="startBtn" class="primary-btn" type="button">DESCEND <span>↓</span></button>
-        <p class="controls-hint">WASD <b>MOVE</b> &nbsp; MOUSE <b>LOOK</b> &nbsp; SPACE <b>JUMP</b> &nbsp; CLICK / F <b>SHOOT</b></p>
+      <div id="overlay" class="overlay main-menu">
+        <div class="menu-layout">
+          <div class="menu-copy">
+            <div class="title-kicker"><span></span> AN ATMOSPHERIC CAVE ADVENTURE <span></span></div>
+            <h1>BELOW<span>.</span></h1>
+            <p class="subtitle">Somewhere beneath the surface, the last light is waiting.</p>
+            <div class="menu-actions">
+              <button id="startBtn" class="primary-btn" type="button">DESCEND <span>↓</span></button>
+              <button id="controlsBtn" class="secondary-btn" type="button">HOW TO PLAY</button>
+            </div>
+            <div id="menuDetails" class="menu-details hidden">
+              <div><b>W A S D</b><span>Move around</span></div>
+              <div><b>MOUSE</b><span>Look around</span></div>
+              <div><b>SPACE</b><span>Jump</span></div>
+              <div><b>ESC</b><span>Pause the game</span></div>
+            </div>
+          </div>
+          <aside class="menu-side">
+            <span class="side-label">YOUR JOURNEY</span>
+            <div class="level-preview"><i>01</i><div><b>MOSS CAVERNS</b><small>Where the descent begins</small></div></div>
+            <div class="level-preview"><i>02</i><div><b>CRYSTAL MINES</b><small>Follow the fading glow</small></div></div>
+            <div class="level-preview"><i>03</i><div><b>THE ABYSS</b><small>Find the final light</small></div></div>
+            <div class="menu-tip">COLLECT THE LIGHT. KEEP MOVING.</div>
+          </aside>
+        </div>
+        <div class="menu-footer"><span>BELOW <i>—</i> 3 CHAPTERS</span><span>AN UNKNOWN WORLD AWAITS</span></div>
       </div>
       <div id="pauseOverlay" class="overlay hidden">
         <div class="title-kicker"><span></span> TAKE A BREATH <span></span></div><h2>PAUSED</h2>
