@@ -16,12 +16,14 @@
   function makeWorld(){
     world=[];particles=[];clickers=[];bullets=[];camera=0;depth=0;collected=0;hp=100;shootCooldown=0;hurtCooldown=0;
     world.push({x:-100,y:455,w:380,h:100,type:'ground'});
+    // Put an enemy right near the starting area so the combat is immediately visible.
+    clickers.push({x:285,y:426,w:30,h:29,hp:50,maxHp:50,alive:true});
     let x=250,y=425;
     for(let i=0;i<28;i++){
       x+=rand(105,175);y+=rand(-55,65);y=Math.max(250,Math.min(470,y));
       world.push({x,y,w:rand(95,155),h:22,type:'platform'});
       if(i%2===0)world.push({x:x+rand(20,85),y:y-28,w:13,h:13,type:'light',taken:false});
-      if(i%4===3)world.push({x:x+rand(55,100),y:y+24,w:rand(22,34),h:12,type:'spike'}); if(i%3===1)clickers.push({x:x+rand(35,Math.max(40,world[world.length-1].w-20)),y:y-29,w:25,h:29,hp:50,maxHp:50,alive:true});
+      if(i%4===3)world.push({x:x+rand(55,100),y:y+24,w:rand(22,34),h:12,type:'spike'}); if(i%3===1)clickers.push({x:x+rand(35,Math.max(40,world[world.length-1].w-20)),y:y-29,w:30,h:29,hp:50,maxHp:50,alive:true});
     }
     world.push({x:x+180,y:Math.max(260,y-80),w:150,h:28,type:'exit'});
     for(let i=0;i<90;i++)stars.push({x:rand(0,W),y:rand(0,H),r:rand(.4,1.7),a:rand(.1,.6),p:rand(0,6.28)});
@@ -93,7 +95,12 @@
     const glow=player.glow;const light=ctx.createRadialGradient(player.x+12,player.y+20,3,player.x+12,player.y+20,100+glow*45);light.addColorStop(0,'#b8f5d52a');light.addColorStop(1,'#b8f5d500');ctx.fillStyle=light;ctx.fillRect(player.x-100,player.y-100,224,240);
     ctx.fillStyle='#d7e6df';ctx.fillRect(player.x+5,player.y+2,15,14);ctx.fillStyle='#8db6a5';ctx.fillRect(player.x+3,player.y+16,19,17);ctx.fillStyle='#1c3430';ctx.fillRect(player.x+4,player.y+29,7,7);ctx.fillRect(player.x+15,player.y+29,7,7);ctx.fillStyle='#101a1d';ctx.fillRect(player.x+15,player.y+7,2,2);
     ctx.fillStyle='#d4f8e2';ctx.shadowColor='#b8f5d5';ctx.shadowBlur=12;ctx.beginPath();ctx.arc(player.x+24,player.y+19,3+glow*2,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
-    ctx.fillStyle='#879c98';ctx.fillRect(player.x+(facing>0?18:-8),player.y+17,14,5);ctx.fillStyle='#d8e7df';ctx.fillRect(player.x+(facing>0?28:-10),player.y+18,5,3);
+    // Clearly visible pistol held in front of the player.
+    const gunX=facing>0?player.x+17:player.x-15;
+    ctx.fillStyle='#202c35';ctx.fillRect(gunX,player.y+16,19,8);
+    ctx.fillStyle='#9db7b1';ctx.fillRect(facing>0?gunX+12:gunX,player.y+17,7,3);
+    ctx.fillStyle='#526b68';ctx.fillRect(facing>0?gunX+5:gunX+8,player.y+22,7,8);
+    ctx.fillStyle='#e8d7a2';ctx.fillRect(facing>0?gunX+18:gunX-4,player.y+18,4,3);
     ctx.restore();
     for(const b of bullets){ctx.fillStyle='#ffe4a3';ctx.shadowColor='#ffd58a';ctx.shadowBlur=10;ctx.fillRect(b.x-camera,b.y,b.w,b.h);ctx.shadowBlur=0}
     for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.fillRect(p.x-camera,p.y,p.size,p.size)}ctx.globalAlpha=1;
