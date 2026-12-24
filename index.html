@@ -23,7 +23,7 @@
       <canvas id="game" width="960" height="540" aria-label="Below platform game"></canvas>
       <div class="vignette"></div>
       <div class="hud">
-        <div class="hud-left"><span class="hud-label">DEPTH</span><strong id="depth">000 m</strong></div>
+        <div class="hud-left"><span class="hud-label">DEPTH</span><strong id="depth">000 m</strong><div class="health-wrap"><span class="hud-label">HP <b id="health">100</b>/100</span><div class="health-track"><div id="healthFill"></div></div></div></div>
         <div class="shards"><span class="shard-icon">✦</span><strong id="shards">0</strong><span class="hud-label">LIGHT</span></div>
       </div>
       <div id="overlay" class="overlay">
@@ -31,7 +31,7 @@
         <h1>BELOW<span>.</span></h1>
         <p class="subtitle">The deeper you go, the less the world remembers you.</p>
         <button id="startBtn" class="primary-btn" type="button">DESCEND <span>↓</span></button>
-        <p class="controls-hint">MOVE <b>A / D</b> or <b>← →</b> &nbsp; JUMP <b>SPACE</b></p>
+        <p class="controls-hint">MOVE <b>A / D</b> &nbsp; JUMP <b>SPACE</b> &nbsp; SHOOT <b>F</b> / CLICK</p>
       </div>
       <div id="pauseOverlay" class="overlay hidden">
         <div class="title-kicker"><span></span> TAKE A BREATH <span></span></div>
@@ -48,13 +48,13 @@
 
     <footer class="bottom-bar">
       <span>WASD / ARROWS <i>MOVE</i></span>
-      <span>SPACE <i>JUMP</i></span>
+      <span>SPACE <i>JUMP</i></span><span>F / CLICK <i>SHOOT</i></span>
       <span class="footer-note">FIND THE LIGHT. FOLLOW IT DOWN.</span>
     </footer>
     <div class="touch-controls" aria-label="Touch controls">
       <button data-key="left" aria-label="Move left">←</button>
       <button data-key="right" aria-label="Move right">→</button>
-      <button data-key="jump" aria-label="Jump">↑</button>
+      <button data-key="jump" aria-label="Jump">↑</button><button id="shootBtn" aria-label="Shoot">✦</button>
     </div>
   </main>
   <script src="game.js"></script>
