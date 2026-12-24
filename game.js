@@ -44,7 +44,12 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   function sound(freq=300,duration=.07,type='sine',volume=.02){if(!soundOn)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.value=volume;o.connect(g);g.connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.stop(audio.currentTime+duration)}catch{}}
   function setLevel(n){level=Math.max(0,Math.min(2,n));const p=palette[level];scene.background.setHex(p.fog);scene.fog.color.setHex(p.fog);rockMat.color.setHex(p.rock);topMat.color.setHex(p.trim);crystalMat.color.setHex(p.glow);crystalMat.emissive.setHex(p.glow);caveLight.color.setHex(p.glow);playerLight.color.setHex(p.glow);$('chapter').textContent='LEVEL 0'+(level+1)+'  ·  '+p.name;}
   function box(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);worldRoot.add(m);return m;}
-  function addPlatform(x,z,w,d,y){colliders.push({x,z,w,d,top:y});}
+  function addPlatform(x,z,w,d,y){
+    colliders.push({x,z,w,d,top:y});
+    // Give every collision platform visible geometry: a solid rock body and a lighter walkable cap.
+    box(w,.48,d,rockMat,x,y-.24,z);
+    box(w-.12,.12,d-.12,topMat,x,y+.03,z);
+  }
   function addClicker(x,z,ground){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.31,.39,3,6),creatureMat);body.position.y=.53;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.27,8,7),creatureHeadMat);head.position.y=.94;g.add(head);for(const ex of [-.1,.1]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.042,6,5),eyeMat);eye.position.set(ex,1,-.23);g.add(eye)}const mouth=new THREE.Mesh(new THREE.BoxGeometry(.2,.04,.03),mouthMat);mouth.position.set(0,.79,-.26);g.add(mouth);g.position.set(x,ground,z);worldRoot.add(g);clickers.push({group:g,hp:50,homeX:x,homeZ:z,ground,alive:true,phase:Math.random()*6});}
   function addLight(x,y,z){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.14,0),crystalMat);m.position.set(x,y,z);worldRoot.add(m);collectibles.push({mesh:m,baseY:y,phase:Math.random()*6,taken:false});}
   function addPortal(z,y,color){const g=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.11,6,20),new THREE.MeshBasicMaterial({color}));ring.position.y=1.55;g.add(ring);const core=new THREE.Mesh(new THREE.CircleGeometry(.94,20),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.16,side:THREE.DoubleSide}));core.position.set(0,1.55,0);g.add(core);g.position.set(0,y,z);worldRoot.add(g);portals.push(g);}
@@ -64,7 +69,19 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     ];
     assets.forEach((asset,index)=>loader.load(asset.url,gltf=>{
       const base=gltf.scene;
-      for(let i=0;i<10;i++){const clone=base.clone(true);const z=-4-i*15-(index*5);clone.position.set((i%2?1:-1)*(5.0+(i%3)*.3),-.05,z);clone.rotation.y=i*.83;clone.scale.setScalar(asset.scale*(.8+(i%4)*.15));worldRoot.add(clone)}
+      // Normalize unknown source-model dimensions so the downloaded props are actually visible.
+      const bounds=new THREE.Box3().setFromObject(base),size=bounds.getSize(new THREE.Vector3());
+      const largest=Math.max(size.x,size.y,size.z)||1;
+      base.scale.multiplyScalar(asset.scale*2.4/largest);
+      const normalizedBounds=new THREE.Box3().setFromObject(base);
+      base.position.y-=normalizedBounds.min.y;
+      for(let i=0;i<12;i++){
+        const clone=base.clone(true),z=-7-i*13-(index*4);
+        clone.position.set((i%2?1:-1)*(5.2+(i%3)*.25),-.02,z);
+        clone.rotation.y=i*.83;
+        clone.scale.multiplyScalar(.85+(i%4)*.12);
+        worldRoot.add(clone);
+      }
     },undefined,()=>{}));
   }
   function buildWorld(){
