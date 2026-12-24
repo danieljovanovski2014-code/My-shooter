@@ -51,6 +51,29 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     box(w-.12,.12,d-.12,topMat,x,y+.03,z);
   }
   function addClicker(x,z,ground){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.31,.39,3,6),creatureMat);body.position.y=.53;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.27,8,7),creatureHeadMat);head.position.y=.94;g.add(head);for(const ex of [-.1,.1]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.042,6,5),eyeMat);eye.position.set(ex,1,-.23);g.add(eye)}const mouth=new THREE.Mesh(new THREE.BoxGeometry(.2,.04,.03),mouthMat);mouth.position.set(0,.79,-.26);g.add(mouth);g.position.set(x,ground,z);worldRoot.add(g);clickers.push({group:g,hp:50,homeX:x,homeZ:z,ground,alive:true,phase:Math.random()*6});}
+  // One larger cave creature. The low-poly GLB is optional until models/boo-optimized.glb is uploaded.
+  function addMonster(x,z,ground){
+    addClicker(x,z,ground);
+    const enemy=clickers[clickers.length-1];
+    new GLTFLoader().load('./models/boo-optimized.glb',gltf=>{
+      if(!enemy.alive)return;
+      const model=gltf.scene;
+      const bounds=new THREE.Box3().setFromObject(model);
+      const size=bounds.getSize(new THREE.Vector3());
+      model.scale.setScalar(1.85/(size.y||1));
+      const fitted=new THREE.Box3().setFromObject(model);
+      const center=fitted.getCenter(new THREE.Vector3());
+      model.position.set(-center.x,-fitted.min.y,-center.z);
+      model.traverse(o=>{
+        if(o.isMesh){
+          o.material=new THREE.MeshStandardMaterial({color:0x536557,roughness:.98});
+          o.castShadow=false;o.receiveShadow=false;
+        }
+      });
+      enemy.group.clear();
+      enemy.group.add(model);
+    },undefined,()=>{});
+  }
   function addLight(x,y,z){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.14,0),crystalMat);m.position.set(x,y,z);worldRoot.add(m);collectibles.push({mesh:m,baseY:y,phase:Math.random()*6,taken:false});}
   function addPortal(z,y,color){const g=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.11,6,20),new THREE.MeshBasicMaterial({color}));ring.position.y=1.55;g.add(ring);const core=new THREE.Mesh(new THREE.CircleGeometry(.94,20),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.16,side:THREE.DoubleSide}));core.position.set(0,1.55,0);g.add(core);g.position.set(0,y,z);worldRoot.add(g);portals.push(g);}
   function addRocks(){
@@ -93,7 +116,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       const y=-zone*.65-Math.floor((i%12)/4)*.12;
       addPlatform(x,z,5.2,5.15,y);
       if(i%2===0)addLight(x+(i%4===0?1:-1),y+1.2,z);
-      if(i%5===3)addClicker(x+1.05,z-.35,y+.28);
+      if(i===29)addMonster(x+1.05,z-.35,y+.28);\n      else if(i%5===3)addClicker(x+1.05,z-.35,y+.28);
       if(i%7===5){const spike=new THREE.Mesh(new THREE.ConeGeometry(.35,.68,4),spikeMat);spike.position.set(x-1,y+.34,z+.6);worldRoot.add(spike);hazards.push(spike)}
       if(i===11||i===23||i===35)addPortal(z-1,y,zone===0?0x8fffc1:zone===1?0x9fc8ff:0xffb17d);
     }
