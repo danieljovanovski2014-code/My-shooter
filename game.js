@@ -29,10 +29,11 @@
     let x=250,y=425;
     for(let i=0;i<28;i++){
       x+=rand(105,175);y+=rand(-55,65);y=Math.max(250,Math.min(470,y));
-      world.push({x,y,w:rand(95,155),h:22,type:'platform'});
+      const platform={x,y,w:rand(95,155),h:22,type:'platform'};
+      world.push(platform);
       if(i%2===0)world.push({x:x+rand(20,85),y:y-28,w:13,h:13,type:'light',taken:false});
       if(i%4===3)world.push({x:x+rand(55,100),y:y+24,w:rand(22,34),h:12,type:'spike'});
-      if(i%3===1)spawnClicker(world[world.length-(i%2===0?2:1)], x+rand(25,Math.max(30,world[world.length-(i%2===0?2:1)].w-55)));
+      if(i%3===1)spawnClicker(platform, x+rand(25,Math.max(30,platform.w-55)));
     }
     world.push({x:x+180,y:Math.max(260,y-80),w:150,h:28,type:'exit'});
     for(let i=0;i<90;i++)stars.push({x:rand(0,W),y:rand(0,H),r:rand(.4,1.7),a:rand(.1,.6),p:rand(0,6.28)});
