@@ -68,15 +68,16 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       model.position.set(-center.x,-fitted.min.y,-center.z);
       model.traverse(o=>{
         if(o.isMesh){
-          const mats=Array.isArray(o.material)?o.material:[o.material];
-          o.material=mats.map(m=>{
+          const wasArray=Array.isArray(o.material);
+          const mats=wasArray?o.material:[o.material];
+          const cloned=mats.map(m=>{
             const copy=m.clone();
             copy.roughness=Math.max(copy.roughness??.8,.78);
             if(copy.color)copy.color.multiply(new THREE.Color(0xc5d8c8));
             if(copy.emissive)copy.emissive.setHex(0x07150e);
             return copy;
           });
-          if(!Array.isArray(o.material))o.material=o.material[0];
+          o.material=wasArray?cloned:cloned[0];
           o.castShadow=false;o.receiveShadow=false;
         }
       });
