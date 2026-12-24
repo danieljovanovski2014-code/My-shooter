@@ -33,7 +33,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   const rockMat=material(0x263a36),topMat=material(0x577d6c),darkMat=material(0x111c24),spikeMat=material(0x9b7770);
   const crystalMat=new THREE.MeshStandardMaterial({color:0xcaffdf,emissive:0x7de9b1,emissiveIntensity:1.8,roughness:.3});
   const creatureMat=material(0x30443e),creatureHeadMat=material(0x9bb7a4),eyeMat=new THREE.MeshBasicMaterial({color:0xd8ffe8}),mouthMat=material(0x9a615b);
-  const colliders=[],clickers=[],collectibles=[],bullets=[],hazards=[],portals=[];
+  const colliders=[],clickers=[],collectibles=[],bullets=[],hazards=[],portals=[];\n  const worldRoot=new THREE.Group();scene.add(worldRoot);
   const keys={forward:false,back:false,left:false,right:false,jump:false};
   const player={x:0,y:1.7,z:4,speed:4.7};
   const wish=new THREE.Vector3(),forward=new THREE.Vector3(),right=new THREE.Vector3(),lookDir=new THREE.Vector3(),bulletOrigin=new THREE.Vector3(),tmpVec=new THREE.Vector3();
@@ -42,17 +42,17 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
   function sound(freq=300,duration=.07,type='sine',volume=.02){if(!soundOn)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.value=volume;o.connect(g);g.connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.stop(audio.currentTime+duration)}catch{}}
   function setLevel(n){level=Math.max(0,Math.min(2,n));const p=palette[level];scene.background.setHex(p.fog);scene.fog.color.setHex(p.fog);rockMat.color.setHex(p.rock);topMat.color.setHex(p.trim);crystalMat.color.setHex(p.glow);crystalMat.emissive.setHex(p.glow);caveLight.color.setHex(p.glow);playerLight.color.setHex(p.glow);$('chapter').textContent='LEVEL 0'+(level+1)+'  ·  '+p.name;}
-  function box(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);scene.add(m);return m;}
+  function box(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);worldRoot.add(m);return m;}
   function addPlatform(x,z,w,d,y){colliders.push({x,z,w,d,top:y});}
-  function addClicker(x,z,ground){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.31,.39,3,6),creatureMat);body.position.y=.53;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.27,8,7),creatureHeadMat);head.position.y=.94;g.add(head);for(const ex of [-.1,.1]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.042,6,5),eyeMat);eye.position.set(ex,1,-.23);g.add(eye)}const mouth=new THREE.Mesh(new THREE.BoxGeometry(.2,.04,.03),mouthMat);mouth.position.set(0,.79,-.26);g.add(mouth);g.position.set(x,ground,z);scene.add(g);clickers.push({group:g,hp:50,homeX:x,homeZ:z,ground,alive:true,phase:Math.random()*6});}
-  function addLight(x,y,z){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.14,0),crystalMat);m.position.set(x,y,z);scene.add(m);collectibles.push({mesh:m,baseY:y,phase:Math.random()*6,taken:false});}
-  function addPortal(z,y,color){const g=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.11,6,20),new THREE.MeshBasicMaterial({color}));ring.position.y=1.55;g.add(ring);const core=new THREE.Mesh(new THREE.CircleGeometry(.94,20),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.16,side:THREE.DoubleSide}));core.position.set(0,1.55,0);g.add(core);g.position.set(0,y,z);scene.add(g);portals.push(g);}
+  function addClicker(x,z,ground){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.31,.39,3,6),creatureMat);body.position.y=.53;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.27,8,7),creatureHeadMat);head.position.y=.94;g.add(head);for(const ex of [-.1,.1]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.042,6,5),eyeMat);eye.position.set(ex,1,-.23);g.add(eye)}const mouth=new THREE.Mesh(new THREE.BoxGeometry(.2,.04,.03),mouthMat);mouth.position.set(0,.79,-.26);g.add(mouth);g.position.set(x,ground,z);worldRoot.add(g);clickers.push({group:g,hp:50,homeX:x,homeZ:z,ground,alive:true,phase:Math.random()*6});}
+  function addLight(x,y,z){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.14,0),crystalMat);m.position.set(x,y,z);worldRoot.add(m);collectibles.push({mesh:m,baseY:y,phase:Math.random()*6,taken:false});}
+  function addPortal(z,y,color){const g=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.11,6,20),new THREE.MeshBasicMaterial({color}));ring.position.y=1.55;g.add(ring);const core=new THREE.Mesh(new THREE.CircleGeometry(.94,20),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.16,side:THREE.DoubleSide}));core.position.set(0,1.55,0);g.add(core);g.position.set(0,y,z);worldRoot.add(g);portals.push(g);}
   function addRocks(){
     // A single instanced batch replaces dozens of separate rock draw calls.
     const geo=new THREE.DodecahedronGeometry(1,0),count=120;
     const rocks=new THREE.InstancedMesh(geo,darkMat,count),dummy=new THREE.Object3D();
     for(let i=0;i<count;i++){const z=9-i*1.52;const side=i%2?1:-1;dummy.position.set(side*(6.6+Math.sin(i*1.7)*.35),1.2+(i%5)*.7,z);dummy.rotation.set(i*.31,i*.71,i*.17);dummy.scale.set(1.0+(i%3)*.3,1.3+(i%4)*.35,1.1+(i%2)*.45);dummy.updateMatrix();rocks.setMatrixAt(i,dummy.matrix)}
-    rocks.instanceMatrix.needsUpdate=true;scene.add(rocks);
+    rocks.instanceMatrix.needsUpdate=true;worldRoot.add(rocks);
   }
   // CC0 Kenney rocks, loaded once and reused as lightweight decorative props.
   function loadFreeModels(){
@@ -63,11 +63,11 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     ];
     assets.forEach((asset,index)=>loader.load(asset.url,gltf=>{
       const base=gltf.scene;
-      for(let i=0;i<10;i++){const clone=base.clone(true);const z=-4-i*15-(index*5);clone.position.set((i%2?1:-1)*(5.0+(i%3)*.3),-.05,z);clone.rotation.y=i*.83;clone.scale.setScalar(asset.scale*(.8+(i%4)*.15));scene.add(clone)}
+      for(let i=0;i<10;i++){const clone=base.clone(true);const z=-4-i*15-(index*5);clone.position.set((i%2?1:-1)*(5.0+(i%3)*.3),-.05,z);clone.rotation.y=i*.83;clone.scale.setScalar(asset.scale*(.8+(i%4)*.15));worldRoot.add(clone)}
     },undefined,()=>{}));
   }
   function buildWorld(){
-    colliders.length=0;clickers.forEach(c=>scene.remove(c.group));clickers.length=0;collectibles.forEach(c=>scene.remove(c.mesh));collectibles.length=0;portals.forEach(p=>scene.remove(p));portals.length=0;bullets.forEach(b=>scene.remove(b.mesh));bullets.length=0;hazards.forEach(h=>scene.remove(h));hazards.length=0;
+    worldRoot.clear();colliders.length=0;clickers.length=0;collectibles.length=0;portals.length=0;bullets.forEach(b=>scene.remove(b.mesh));bullets.length=0;hazards.length=0;
     addPlatform(0,4,13,13,0);
     // Three distinct level zones, each with its own colour palette and portal.
     for(let i=0;i<36;i++){
@@ -76,7 +76,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       addPlatform(x,z,5.2,5.15,y);
       if(i%2===0)addLight(x+(i%4===0?1:-1),y+1.2,z);
       if(i%5===3)addClicker(x+1.05,z-.35,y+.28);
-      if(i%7===5){const spike=new THREE.Mesh(new THREE.ConeGeometry(.35,.68,4),spikeMat);spike.position.set(x-1,y+.34,z+.6);scene.add(spike);hazards.push(spike)}
+      if(i%7===5){const spike=new THREE.Mesh(new THREE.ConeGeometry(.35,.68,4),spikeMat);spike.position.set(x-1,y+.34,z+.6);worldRoot.add(spike);hazards.push(spike)}
       if(i===11||i===23||i===35)addPortal(z-1,y,zone===0?0x8fffc1:zone===1?0x9fc8ff:0xffb17d);
     }
     addPlatform(0,-178,12,12,-1.5);
