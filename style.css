@@ -26,3 +26,40 @@ h2{font-size:clamp(38px,7vw,68px);letter-spacing:.14em;margin:0 0 12px}.subtitle
 .look-hint{position:absolute;bottom:13px;left:0;right:0;text-align:center;color:#9ab2a7;font:9px 'DM Mono',monospace;letter-spacing:.12em;pointer-events:none;z-index:3}
 .touch-controls{display:none;position:absolute;inset:auto 12px 12px;justify-content:space-between;z-index:4;pointer-events:none}.move-pad,.action-pad{display:grid;grid-template-columns:repeat(2,48px);gap:6px;pointer-events:auto}.action-pad{align-content:end}.touch-controls button{height:44px;border:1px solid #6a897c;background:#14221fdd;color:var(--mint);border-radius:9px;font:12px 'DM Mono',monospace;touch-action:none}
 @media(max-width:650px){body{padding:8px}.topbar{height:42px}.chapter{display:none}.bottom-bar{display:none}.touch-controls{display:flex}.look-hint{display:none}.hud{top:10px;left:12px;right:12px}.hud strong{font-size:15px}.subtitle{font-size:12px}.title-kicker{font-size:7px}#game{aspect-ratio:4/3}}
+
+/* Main menu refresh */
+.main-menu{align-items:stretch;justify-content:center;text-align:left;background:linear-gradient(105deg,#071019ed 0%,#071019d9 54%,#0710198c 100%);backdrop-filter:blur(7px);padding:clamp(22px,5vw,58px)}
+.menu-layout{width:min(900px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.8fr);gap:clamp(24px,6vw,76px);align-items:center}
+.menu-copy h1{font-size:clamp(64px,10vw,112px);margin:0 0 18px}
+.menu-copy .subtitle{max-width:420px;line-height:1.7;margin-bottom:28px}
+.menu-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.secondary-btn{border:1px solid #526b63;background:#111d25d9;color:#d2e5dc;padding:13px 18px;border-radius:5px;font:500 10px 'DM Mono',monospace;letter-spacing:.12em;cursor:pointer}
+.primary-btn,.secondary-btn{transition:transform .18s ease,filter .18s ease,border-color .18s ease}
+.primary-btn:hover,.secondary-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.menu-side{border-left:1px solid #78918742;padding:12px 0 12px 26px}
+.side-label,.menu-tip,.menu-footer{font:9px 'DM Mono',monospace;letter-spacing:.17em;color:#80968d}
+.level-preview{display:flex;align-items:center;gap:13px;padding:17px 0;border-bottom:1px solid #78918725}
+.level-preview i{font:14px 'DM Mono',monospace;color:#9ce4c3;font-style:normal}
+.level-preview b,.level-preview small{display:block}
+.level-preview b{font:10px 'DM Mono',monospace;letter-spacing:.1em;color:#e2eee8}
+.level-preview small{font-size:11px;color:#81918d;margin-top:5px}
+.menu-tip{margin-top:23px;color:#a7e8ce}
+.menu-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px;margin-top:20px;max-width:420px}
+.menu-details.hidden{display:none}
+.menu-details div{display:flex;flex-direction:column;gap:5px;padding:10px 12px;background:#101d25b8;border:1px solid #536b602e;border-radius:5px}
+.menu-details b{font:10px 'DM Mono',monospace;color:#b5ebd0;letter-spacing:.1em}
+.menu-details span{font-size:11px;color:#8fa19a}
+.menu-footer{width:100%;display:flex;justify-content:space-between;margin-top:25px;color:#65766f;font-size:8px}
+.menu-footer i{font-style:normal;color:#a7e8ce}
+@media(max-width:650px){
+  .main-menu{padding:18px}
+  .menu-layout{grid-template-columns:1fr;gap:14px}
+  .menu-copy h1{font-size:clamp(54px,15vw,82px);margin-bottom:10px}
+  .menu-copy .subtitle{font-size:11px;margin-bottom:15px}
+  .menu-side{border-left:0;border-top:1px solid #78918742;padding:12px 0 0}
+  .level-preview{padding:8px 0}
+  .level-preview small{font-size:9px}
+  .menu-tip{margin-top:12px;font-size:8px}
+  .menu-footer{margin-top:12px;font-size:7px}
+  .menu-details{margin-top:12px}
+}
