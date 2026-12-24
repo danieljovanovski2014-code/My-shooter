@@ -1,5 +1,7 @@
 # Below — A Cave Adventure
 
+[![▶ PLAY NOW](https://img.shields.io/badge/▶%20PLAY%20NOW-Play%20the%20game-7c3aed?style=for-the-badge)](https://danieljovanovski2014-code.github.io/My-shooter/)
+
 A small atmospheric 2D platform game that runs directly in the browser.
 
 ## Play locally
