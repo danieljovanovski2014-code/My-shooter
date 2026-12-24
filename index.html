@@ -4,59 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#080d16">
-  <meta name="description" content="Below — a tiny atmospheric cave adventure.">
+  <meta name="description" content="Below — a first-person cave adventure.">
   <title>Below — A Cave Adventure</title>
   <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="Below home"><span class="brand-mark">↓</span> BELOW</a>
+      <a class="brand" href="./"><span class="brand-mark">↓</span> BELOW</a>
       <div class="top-actions">
         <span class="chapter">CHAPTER 01 <i></i> THE DEEP</span>
-        <button id="soundBtn" class="icon-btn" type="button" aria-label="Toggle sound">♫ <span>ON</span></button>
-        <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause game">Ⅱ</button>
+        <button id="soundBtn" class="icon-btn" type="button">♫ <span>ON</span></button>
+        <button id="pauseBtn" class="icon-btn" type="button">Ⅱ</button>
       </div>
     </header>
-
-    <section class="game-wrap" aria-label="Game area">
-      <canvas id="game" width="960" height="540" aria-label="Below platform game"></canvas>
+    <section class="game-wrap" aria-label="First-person 3D cave game">
+      <div id="game"></div>
       <div class="vignette"></div>
       <div class="hud">
         <div class="hud-left"><span class="hud-label">DEPTH</span><strong id="depth">000 m</strong><div class="health-wrap"><span class="hud-label">HP <b id="health">100</b>/100</span><div class="health-track"><div id="healthFill"></div></div></div></div>
         <div class="shards"><span class="shard-icon">✦</span><strong id="shards">0</strong><span class="hud-label">LIGHT</span></div>
       </div>
+      <div id="crosshair" class="crosshair"><i></i><i></i><i></i><i></i></div>
       <div id="overlay" class="overlay">
-        <div class="title-kicker"><span></span> AN UNDERGROUND ADVENTURE <span></span></div>
+        <div class="title-kicker"><span></span> A FIRST-PERSON CAVE ADVENTURE <span></span></div>
         <h1>BELOW<span>.</span></h1>
         <p class="subtitle">The deeper you go, the less the world remembers you.</p>
         <button id="startBtn" class="primary-btn" type="button">DESCEND <span>↓</span></button>
-        <p class="controls-hint">MOVE <b>A / D</b> &nbsp; JUMP <b>SPACE</b> &nbsp; SHOOT <b>F</b> / CLICK</p>
+        <p class="controls-hint">WASD <b>MOVE</b> &nbsp; MOUSE <b>LOOK</b> &nbsp; SPACE <b>JUMP</b> &nbsp; CLICK / F <b>SHOOT</b></p>
       </div>
       <div id="pauseOverlay" class="overlay hidden">
-        <div class="title-kicker"><span></span> TAKE A BREATH <span></span></div>
-        <h2>PAUSED</h2>
+        <div class="title-kicker"><span></span> TAKE A BREATH <span></span></div><h2>PAUSED</h2>
         <button id="resumeBtn" class="primary-btn" type="button">KEEP GOING <span>→</span></button>
+        <p class="controls-hint">PRESS ESC TO RESUME</p>
       </div>
       <div id="endOverlay" class="overlay hidden">
-        <div class="title-kicker"><span></span> THE DEEP REMEMBERS <span></span></div>
-        <h2 id="endTitle">YOU FELL.</h2>
+        <div class="title-kicker"><span></span> THE DEEP REMEMBERS <span></span></div><h2 id="endTitle">YOU FELL.</h2>
         <p id="endText" class="subtitle">Every descent teaches you something.</p>
         <button id="retryBtn" class="primary-btn" type="button">TRY AGAIN <span>↻</span></button>
       </div>
+      <div class="touch-controls" aria-label="Touch controls">
+        <div class="move-pad"><button data-key="left">←</button><button data-key="right">→</button><button data-key="forward">↑</button><button data-key="back">↓</button></div>
+        <div class="action-pad"><button data-key="jump">JUMP</button><button id="shootBtn">✦</button></div>
+      </div>
+      <div id="lookHint" class="look-hint">CLICK THE GAME TO CAPTURE MOUSE · ESC TO RELEASE</div>
     </section>
-
-    <footer class="bottom-bar">
-      <span>WASD / ARROWS <i>MOVE</i></span>
-      <span>SPACE <i>JUMP</i></span><span>F / CLICK <i>SHOOT</i></span>
-      <span class="footer-note">FIND THE LIGHT. FOLLOW IT DOWN.</span>
-    </footer>
-    <div class="touch-controls" aria-label="Touch controls">
-      <button data-key="left" aria-label="Move left">←</button>
-      <button data-key="right" aria-label="Move right">→</button>
-      <button data-key="jump" aria-label="Jump">↑</button><button id="shootBtn" aria-label="Shoot">✦</button>
-    </div>
+    <footer class="bottom-bar"><span>WASD <i>MOVE</i></span><span>MOUSE <i>LOOK</i></span><span>SPACE <i>JUMP</i></span><span>F / CLICK <i>SHOOT</i></span><span class="footer-note">FIND THE LIGHT. FOLLOW IT DOWN.</span></footer>
   </main>
-  <script src="game.js"></script>
+  <script type="module" src="game.js"></script>
 </body>
 </html>
