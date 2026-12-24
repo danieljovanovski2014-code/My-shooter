@@ -42,3 +42,5 @@ h2{font-size:clamp(38px,7vw,68px);letter-spacing:.14em;margin:0 0 12px}
 .touch-controls{display:none;justify-content:space-between;padding-top:14px}
 .touch-controls button{width:64px;height:52px;border:1px solid #455c54;background:#14221f;color:var(--mint);border-radius:9px;font-size:23px;touch-action:none}
 @media(max-width:650px){body{padding:10px}.topbar{height:42px}.chapter{display:none}.bottom-bar{font-size:8px}.footer-note{display:none!important}.touch-controls{display:flex}.hud{top:12px;left:12px;right:12px}.hud strong{font-size:15px}.subtitle{font-size:12px}.title-kicker{font-size:7px}}
+
+.health-wrap{margin-top:8px;width:118px}.health-track{height:6px;margin-top:4px;background:#26343a;border:1px solid #50635d;border-radius:8px;overflow:hidden}.health-track div{height:100%;width:100%;background:#a7e8ce;transition:width .15s}.health-wrap b{color:#e1eee8;font-weight:500}.touch-controls{gap:8px}.touch-controls button:last-child{margin-left:auto;background:#33251d;border-color:#806044;color:#ffd58a}
