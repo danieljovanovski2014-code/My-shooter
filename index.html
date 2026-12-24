@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="Below — a tiny atmospheric cave adventure.">
+  <title>Below — A Cave Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Below home"><span class="brand-mark">↓</span> BELOW</a>
+      <div class="top-actions">
+        <span class="chapter">CHAPTER 01 <i></i> THE DEEP</span>
+        <button id="soundBtn" class="icon-btn" type="button" aria-label="Toggle sound">♫ <span>ON</span></button>
+        <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause game">Ⅱ</button>
+      </div>
+    </header>
+
+    <section class="game-wrap" aria-label="Game area">
+      <canvas id="game" width="960" height="540" aria-label="Below platform game"></canvas>
+      <div class="vignette"></div>
+      <div class="hud">
+        <div class="hud-left"><span class="hud-label">DEPTH</span><strong id="depth">000 m</strong></div>
+        <div class="shards"><span class="shard-icon">✦</span><strong id="shards">0</strong><span class="hud-label">LIGHT</span></div>
+      </div>
+      <div id="overlay" class="overlay">
+        <div class="title-kicker"><span></span> AN UNDERGROUND ADVENTURE <span></span></div>
+        <h1>BELOW<span>.</span></h1>
+        <p class="subtitle">The deeper you go, the less the world remembers you.</p>
+        <button id="startBtn" class="primary-btn" type="button">DESCEND <span>↓</span></button>
+        <p class="controls-hint">MOVE <b>A / D</b> or <b>← →</b> &nbsp; JUMP <b>SPACE</b></p>
+      </div>
+      <div id="pauseOverlay" class="overlay hidden">
+        <div class="title-kicker"><span></span> TAKE A BREATH <span></span></div>
+        <h2>PAUSED</h2>
+        <button id="resumeBtn" class="primary-btn" type="button">KEEP GOING <span>→</span></button>
+      </div>
+      <div id="endOverlay" class="overlay hidden">
+        <div class="title-kicker"><span></span> THE DEEP REMEMBERS <span></span></div>
+        <h2 id="endTitle">YOU FELL.</h2>
+        <p id="endText" class="subtitle">Every descent teaches you something.</p>
+        <button id="retryBtn" class="primary-btn" type="button">TRY AGAIN <span>↻</span></button>
+      </div>
+    </section>
+
+    <footer class="bottom-bar">
+      <span>WASD / ARROWS <i>MOVE</i></span>
+      <span>SPACE <i>JUMP</i></span>
+      <span class="footer-note">FIND THE LIGHT. FOLLOW IT DOWN.</span>
+    </footer>
+    <div class="touch-controls" aria-label="Touch controls">
+      <button data-key="left" aria-label="Move left">←</button>
+      <button data-key="right" aria-label="Move right">→</button>
+      <button data-key="jump" aria-label="Jump">↑</button>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
